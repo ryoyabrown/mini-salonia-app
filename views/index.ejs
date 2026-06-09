@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ミニサロニア | イベント申込</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="hero card">
+        <p class="eyebrow">Mini Salonia</p>
+        <h1>限定イベント申込アプリ</h1>
+        <p class="lead">
+          発表用に最小構成へ絞った体験会予約アプリです。イベント申込と管理画面だけを持ちます。
+        </p>
+        <a class="ghost-link" href="/admin">管理画面を見る</a>
+      </section>
+
+      <% if (status) { %>
+        <div class="notice <%= status.kind %>"><%= status.text %></div>
+      <% } %>
+
+      <% events.forEach((event) => { %>
+        <section class="card event-card">
+          <div class="event-summary">
+            <div>
+              <p class="eyebrow">EVENT</p>
+              <h2><%= event.title %></h2>
+              <p><%= event.description %></p>
+            </div>
+            <dl class="stats">
+              <div>
+                <dt>定員</dt>
+                <dd><%= event.capacity %> 名</dd>
+              </div>
+              <div>
+                <dt>申込数</dt>
+                <dd><%= event.registrationCount %> 名</dd>
+              </div>
+            </dl>
+          </div>
+
+          <form class="signup-form" action="/events/<%= event.id %>/register" method="post">
+            <label>
+              名前
+              <input type="text" name="name" placeholder="山田 花子" maxlength="40" required />
+            </label>
+            <label>
+              ひとことメッセージ
+              <textarea
+                name="message"
+                rows="5"
+                placeholder="参加理由や質問を入力してください"
+                maxlength="200"
+                required
+              ></textarea>
+            </label>
+            <p class="hint">簡易サニタイズを通して保存します。</p>
+            <button type="submit">申し込む</button>
+          </form>
+        </section>
+      <% }) %>
+    </main>
+  </body>
+</html>

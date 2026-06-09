@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ミニサロニア | 管理画面</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="layout admin-layout">
+      <section class="card admin-header">
+        <div>
+          <p class="eyebrow">Admin</p>
+          <h1>申込一覧</h1>
+          <p>登録済みデータを確認するための簡易管理画面です。</p>
+        </div>
+        <div class="admin-actions">
+          <a class="ghost-link" href="/">申込画面に戻る</a>
+          <form action="/admin/reset" method="post">
+            <button class="secondary" type="submit">申込をリセット</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="card summary-grid">
+        <% events.forEach((event) => { %>
+          <article>
+            <h2><%= event.title %></h2>
+            <p>定員 <strong><%= event.capacity %></strong> 名</p>
+            <p>現在 <strong><%= event.registrationCount %></strong> 名</p>
+          </article>
+        <% }) %>
+      </section>
+
+      <section class="card table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>イベント</th>
+              <th>名前</th>
+              <th>メッセージ</th>
+              <th>申込日時</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (rows.length === 0) { %>
+              <tr>
+                <td colspan="5" class="empty">まだ申込はありません。</td>
+              </tr>
+            <% } %>
+
+            <% rows.forEach((row) => { %>
+              <tr>
+                <td><%= row.id %></td>
+                <td><%= row.eventTitle %></td>
+                <td><%= row.name %></td>
+                <td class="message-cell"><%- row.message %></td>
+                <td><%= row.createdAt.toLocaleString('ja-JP') %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>
